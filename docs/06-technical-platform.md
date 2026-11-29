@@ -27,6 +27,8 @@ Browser (React + Vite, static)                  Netlify Functions (server)      
 - `claims/<slotId>`: `{ bookingId }`, written with `onlyIfNew`. This atomic claim is what prevents double booking.
 - `bookings/<bookingId>`: guest fields, `slotId`, `start`, `status`, `roomLink`, `questions`, and the timestamps `confirmationSentAt`, `detailsSentAt`, `reminderSentAt`, `createdAt`, `cancelledAt`.
 - Cancelling a booking deletes its claim, so the slot opens again.
+- `reminder-locks/<bookingId>`: `{ lockedAt }`, written with `onlyIfNew` by the hourly job so overlapping runs never send a second reminder (added 2026-11-29, ADR 0002).
+- Booking `status`: `booked` → `details_sent` → `reminded`, or `cancelled`. Booking also stores `durationMinutes`, `location` and `updatedAt`. Full field list and limits: `docs/architecture.md` §4.
 
 **Environment variables (set in Netlify):**
 

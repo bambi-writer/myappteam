@@ -1,0 +1,42 @@
+# Netlify configuration for the Office Hours guest booking app.
+# Owner: devops-engineer (Devon, T12) · Requirements: N2, N5, G5
+# The app lives in app/, so every path below is relative to "base".
+
+[build]
+  base = "app"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# G5: the reminder job runs every hour and sends one reminder 20-28 hours before each recording.
+[functions."reminders"]
+  schedule = "@hourly"
+
+# Single-page app: /admin, /resources etc. serve index.html.
+# Functions with a config.path (all /api/* routes) take precedence over this rule.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# N2 / docs/05: security headers on every response.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

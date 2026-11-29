@@ -1,0 +1,38 @@
+{
+  "name": "office-hours-booking",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Guest booking and intake app for Office Hours with Dean Gropper",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:netlify": "netlify dev",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.server.json",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vite build && playwright test --trace off",
+    "audit:prod": "npm audit --omit=dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@netlify/functions": "^6.1.2",
+    "@playwright/test": "~1.65.1",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

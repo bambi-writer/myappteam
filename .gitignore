@@ -1,0 +1,6 @@
+# Owner: devops-engineer. Build state and local secrets never go in Git.
+.netlify/
+node_modules/
+.env
+.env.*
+!.env.example
