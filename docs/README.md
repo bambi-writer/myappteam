@@ -29,6 +29,7 @@ Every file ends with **"What an agent should do with this."**
 | 06 | [Technical platform](06-technical-platform.md) | Netlify Functions, Blobs and scheduled functions, data model, environment variables |
 | 07 | [The podcast guest experience](07-podcast-guest-experience.md) | The guest journey from invitation to recording day, prep practices, the video trend |
 | — | [Requirements](requirements.md) | User stories and acceptance criteria (G1–G5, A1–A6, N1–N6), each traced to the notes or the research |
+| — | [The software team](software-team.md) | 13 agents, models, personalities, 23 shared skills, tools and guardrails |
 | — | [Sources](sources.md) | Full bibliography with dates and source types |
 
 ## Key findings at a glance

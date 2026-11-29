@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(netlify deploy *)",
+      "Bash(npx netlify deploy *)",
+      "Bash(npx netlify-cli deploy *)",
+      "Bash(curl *api.resend.com*)"
+    ]
+  }
+}

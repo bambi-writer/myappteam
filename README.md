@@ -8,4 +8,9 @@ A software team of AI agents that builds a real app: a **guest booking and intak
 | Research library (one file per topic) | [docs/README.md](docs/README.md) |
 | Requirements | [docs/requirements.md](docs/requirements.md) |
 
-_Next: the software team of agents (step 4), then the build._
+| How the team works | [CLAUDE.md](CLAUDE.md) |
+| The software team: roster, models, personalities, skills | [docs/software-team.md](docs/software-team.md) |
+| Agents and skills | [.claude/agents/](.claude/agents/), [.claude/skills/](.claude/skills/) |
+| Per-agent knowledge folders | [knowledge/](knowledge/) |
+
+_Next: the team builds the app._
